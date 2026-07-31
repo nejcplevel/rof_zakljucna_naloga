@@ -48,7 +48,9 @@ def desna_stran(t, y, N, L, v_max, n_max, tau, phi_0):
 
     Vrne:
         y_dot, oblike (2N,)
+    
     """
+    
     n = y[:N]
     v = y[N:]
 
@@ -102,13 +104,13 @@ if __name__ == "__main__":
     # --- parametri ceste (iz zvezka) ---
     N = 3
     L = 10.0        # km
-    v_max = 130.0   # km/h
+    v_max = 120.0   # km/h
     n_max = 100.0   # vozil
     tau = 2.0 / 60  # h  (2 minuti)
     phi_0 = 100.0   # voz/h, konstanten vhodni tok
 
     # --- zacetno stanje: prvi trije odseki iz tvoje tabele ---
-    n0 = np.array([100.0, 150.0, 400.0])
+    n0 = np.array([10.0, 15.0, 40.0])
     v0 = np.array([100.0, 90.0, 40.0])
     y0 = np.concatenate((n0, v0))
 
@@ -129,12 +131,12 @@ if __name__ == "__main__":
 
     # --- izpis prvih nekaj korakov, da vidimo kako y raste v casu ---
     print("\nPrvih 5 korakov (odsek 1 in odsek 3):")
-    print(f"{"k":>4}{'t [min]':>8}{'n1':>8}{'v1':>8}{'n3':>8}{'v3':>8}")
+    print(f"{'k':>4}{'t [min]':>8}{'n1':>8}{'v1':>8}{'n3':>8}{'v3':>8}")
     for k in range(20):
         tt = resitev["t"][k] * 60
         n1, n3 = resitev["y"][0, k], resitev["y"][2, k]
         v1, v3 = resitev["y"][3, k], resitev["y"][5, k]
-        print(f"{k:4}{tt:8.2f}{n1:8.2f}{v1:8.2f}{n3:8.2f}{v3:8.2f}")
+        print(f"{k:4d}{tt:8.2f}{n1:8.2f}{v1:8.2f}{n3:8.2f}{v3:8.2f}")
 
     # --- graf ---
     t = resitev["t"] * 60  # v minutah
@@ -160,3 +162,4 @@ if __name__ == "__main__":
     plt.tight_layout()
     plt.savefig("osnovni_model.png", dpi=120)
     print("\nGraf shranjen v osnovni_model.png")
+    plt.show
